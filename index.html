@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MITM Attack Demo</title>
+</head>
+<body>
+    <h1>Simple Text Input</h1>
+    <form method="POST" action="/process" id="messageForm">
+        <label for="user_input">Enter your message:</label><br>
+        <input type="text" id="user_input" name="user_input" placeholder="Type here" required><br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="response"></p>
+
+    <script>
+        // Optionally, you can use JavaScript to display server response after submission
+        // For example, this can be used to display any response you modify via MITM
+        const form = document.querySelector('form');
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const formData = new FormData(form);
+            const response = await fetch('/process', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.text();
+            document.getElementById('response').innerText = `Server response: ${result}`;
+        });
+    </script>
+</body>
+</html>
